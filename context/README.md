@@ -40,7 +40,12 @@ versioned corpus in this repository, public from v0.1.0 ([README.md](../README.m
   golangci-lint, the [manifest checks](../docs/coverage.md#the-manifest), the
   [coverage checks](../docs/coverage.md#the-check), and `lint-context` and `lint-references`
   (`mise run check`, which runs the step scripts in [scripts/check](../scripts/check)), with the
-  tools pinned in [mise.toml](../mise.toml). No CI runs it.
+  tools pinned in [mise.toml](../mise.toml). Under Claude Code, `MISE_ENV=agent` adds an agent
+  task for each step and for the Go gates `test`, `vet`, and `lint`
+  ([mise.agent.toml](../mise.agent.toml)). No CI runs it.
+- **Currency** (built): `mise run currency` reports each mise tool, the Go version, and each
+  `tools/coverage` requirement that trails its latest release, and `mise run upgrade` moves them
+  ([scripts/currency.sh](../scripts/currency.sh)).
 
 ## Goal records
 

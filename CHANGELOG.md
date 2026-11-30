@@ -15,11 +15,11 @@ over, are documented here. The format follows
   adopted and measured samples and the truth and doc files they link, which `mise run manifest`
   builds their entries from.
 - The check fails a manifest `url` that is empty, only whitespace, or contains "not recorded".
-- The agent area in `.agent/`, and the agent profile in `mise.agent.toml`, read where
-  `MISE_ENV=agent` is set, which adds the agent tasks `check:go`, `check:corpus`, `check:lints`,
-  `test`, `vet`, and `lint`.
-- `mise run currency` reports every mise tool, the Go version, and every requirement of
-  `tools/coverage` behind its latest, and `mise run upgrade` bumps them, but a held one.
+- The agent profile, `mise.agent.toml`, which mise reads where `MISE_ENV=agent` is set, adds the
+  agent tasks in `.agent/`: `check:go`, `check:corpus`, `check:lints`, `test`, `vet`, and `lint`.
+- `mise run currency` reports each mise tool, the Go version, and each requirement of
+  `tools/coverage` that trails its latest release, and `mise run upgrade` moves every one that
+  isn't held.
 
 ### Changed
 
