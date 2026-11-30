@@ -71,7 +71,7 @@ version's release assets, `mise run fetch-candidates` places the sourced candida
 `mise run generate-candidates` makes the generated ones once.
 
 Git ignores the format directories, so sample files are never committed. Truth and doc files are
-committed with `git add -f`, and [`scripts/check.sh`](scripts/check.sh) enforces both. The
+committed with `git add -f`, and the check (`mise run check`) enforces both. The
 working context, [`context/README.md`](context/README.md), states what is still planned.
 
 ## Distribution

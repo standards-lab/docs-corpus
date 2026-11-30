@@ -39,8 +39,8 @@ versioned corpus in this repository, public from v0.1.0 ([README.md](../README.m
 - **Check** (built): the Go gates for [tools/coverage](../tools/coverage), from build to
   golangci-lint, the [manifest checks](../docs/coverage.md#the-manifest), the
   [coverage checks](../docs/coverage.md#the-check), and `lint-context` and `lint-references`
-  ([scripts/check.sh](../scripts/check.sh)), with the tools pinned in [mise.toml](../mise.toml). No
-  CI runs it.
+  (`mise run check`, which runs the step scripts in [scripts/check](../scripts/check)), with the
+  tools pinned in [mise.toml](../mise.toml). No CI runs it.
 
 ## Goal records
 

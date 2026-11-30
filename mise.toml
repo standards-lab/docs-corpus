@@ -21,10 +21,6 @@ GO_MODULES = "tools/coverage"
 HOLDS = '''
 '''
 
-[tasks.check]
-description = "Run scripts/check.sh: build, vet, format, fix, tidy, test, and lint the tools/coverage module, then check the manifest and the coverage data, and run lint-context and lint-references; writes nothing but Go's caches"
-run = "scripts/check.sh"
-
 [tasks.currency]
 description = "Report every mise tool, Go version, and requirement behind its latest, a held one with its reason; writes nothing"
 run = "scripts/currency.sh report"

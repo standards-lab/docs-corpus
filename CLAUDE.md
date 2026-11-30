@@ -12,4 +12,4 @@ The real workloads' corpus, a `context` project managed with the marathon workfl
 - [`STANDARDS.md`](STANDARDS.md): the judgement calls the standards-reviewer applies.
 - [`tools/coverage`](tools/coverage): the Go module that places the samples' traits and features,
   derives their dispositions, and generates candidates; each package's `doc.go` documents it.
-- `scripts/check.sh`: the check (`mise run check`).
+- `scripts/check/`: the check's step scripts, which `mise run check` runs in order.

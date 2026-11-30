@@ -1,6 +1,7 @@
 # docs-corpus standards
 
-The judgement calls the standards-reviewer applies, beyond what `scripts/check.sh` enforces.
+The judgement calls the standards-reviewer applies, beyond what the check (`mise run check`)
+enforces.
 
 - A sample stays only while it exercises a scenario in the underlying libraries that no other
   sample covers. There are two exceptions. A generated sample's recorded inputs stay beside it, as
@@ -32,6 +33,8 @@ The judgement calls the standards-reviewer applies, beyond what `scripts/check.s
 - A sample file is a release asset, never committed to git, as [`README.md`](README.md) states.
 - `architecture/principles/context-architecture.md`: the manifest is the inventory's one home, and
   [`docs/coverage.json`](docs/coverage.json) is the scenario vocabulary's.
+- `architecture/principles/agent-separation.md`: the agent area in `.agent/`, the agent profile in
+  `mise.agent.toml`, and `MISE_ENV=agent` in the Claude settings' `env`.
 - `architecture/principles/comments.md`: the comments in every script, Go source, and
   configuration file.
 - `architecture/standards/go-elemental/principles/topology-and-naming.md`: `tools/coverage` is a
@@ -48,7 +51,7 @@ The judgement calls the standards-reviewer applies, beyond what `scripts/check.s
   tier is black-box and hermetic. A test that reads the coverage data skips when that data is
   absent, a test that reads samples reads the checkout's fetched samples and skips when they
   aren't fetched, and each package's `doc.go` documents its API.
-- `architecture/standards/go-elemental/principles/release-and-ci.md`: `scripts/check.sh` runs the
-  Go gates for `tools/coverage`, with Go and golangci-lint pinned in [`mise.toml`](mise.toml).
+- `architecture/standards/go-elemental/principles/release-and-ci.md`: `scripts/check/go.sh` runs
+  the Go gates for `tools/coverage`, with Go and golangci-lint pinned in [`mise.toml`](mise.toml).
 - `architecture/standards/go-elemental/principles/dependencies.md`: `tools/coverage` takes the
   standard library and `golang.org/x/text` alone.

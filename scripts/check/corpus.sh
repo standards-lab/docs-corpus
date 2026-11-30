@@ -1,43 +1,13 @@
 #!/usr/bin/env bash
-# Checks the tools/coverage Go module, then the corpus files against MANIFEST.json once it is
-# present, the coverage data, the sourced input list, the measurement list against the coverage
-# data and the sourced input list, and MANIFEST.json against the coverage data, the measurement
-# list, the sourced input list, and git, and runs lint-context and lint-references. Writes nothing
-# but Go's caches.
+# The check's corpus step: the corpus files against MANIFEST.json once it is present, the coverage
+# data, the sourced input list, the measurement list against the coverage data and the sourced
+# input list, and MANIFEST.json against the coverage data, the measurement list, the sourced input
+# list, and git, stopping after the first group of checks that fails. Writes nothing but Go's
+# caches.
 # See docs/coverage.md
-# See architecture/standards/go-elemental/principles/release-and-ci.md
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
-
-go_modules=(tools/coverage)
-
-for tool in go gofmt golangci-lint; do
-  if ! command -v "$tool" >/dev/null; then
-    echo "FAIL: $tool is not on PATH; run mise install" >&2
-    exit 1
-  fi
-done
-
-for module in "${go_modules[@]}"; do
-  echo "check: $module"
-  (
-    cd "$module"
-    export GOWORK=off
-    go build ./...
-    go vet ./...
-    unformatted=$(gofmt -l .)
-    if [ -n "$unformatted" ]; then
-      echo "FAIL: $module: gofmt would reformat:" >&2
-      echo "$unformatted" >&2
-      exit 1
-    fi
-    go fix -diff ./...
-    go mod tidy -diff
-    go test -race ./...
-    golangci-lint run ./...
-  )
-done
+cd "$(dirname "$0")/../.."
 
 fail=0
 err() {
@@ -583,17 +553,3 @@ if [ -f MANIFEST.json ]; then
 fi
 
 stop_if_failed
-
-run_lint() {
-  if ! command -v "$1" >/dev/null; then
-    echo "FAIL: $1 is not on PATH; run mise install" >&2
-    return 1
-  fi
-  "$1"
-}
-
-run_lint lint-context || fail=1
-run_lint lint-references || fail=1
-
-stop_if_failed
-echo "All checks passed."
