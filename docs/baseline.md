@@ -11,7 +11,9 @@ and the gateway's request log.
 
 The run directory is `~/runs/docs-corpus/baseline/v0.2.0`. It holds docproc's run directory,
 `docproc/`, the summary docproc printed, `docproc-run.stdout`, its empty `docproc-run.stderr`, and
-the binaries that ran, `bin/`. docinfer's runs over it are in `docinfer/`.
+the binaries that ran, `bin/`. docinfer's runs over it are in `docinfer/`. A later pair of runs,
+docproc v0.10.0's and docinfer's with the text-layer skip, sits beside them
+([below](#docproc-v0100-and-the-text-layer-skip)).
 
 ### docproc
 
@@ -157,3 +159,13 @@ covered runes, and the vision reruns over this tag
 `acceptance/`, with the binary that ran in `bin/`, the build in `BUILD.txt`, the configuration in
 `config/`, the logs in `logs/`, and the runs' directory in `out/`; the vision re-probe in
 `reprobe/`, and its confirmation in `confirm/`.
+
+### docproc v0.10.0 and the text-layer skip
+
+docproc v0.10.0, through cmd/docproc v0.2.8, ran over the same files as run
+`01a21e45-0fa6-7946-acae-8c99adb84e46`. Its run directory is `docproc-v0.10.0/`, its binary is in
+`bin-v0.10.0/`, its summary is in `docproc-v0.10.0-run.stdout`, and its empty stderr is in
+`docproc-v0.10.0-run.stderr`. docinfer then ran over that run with `vision.layer_words` at 100, and
+reran, in `docinfer/text-layer/`, laid out as `acceptance/` is. docinfer's acceptance page records
+both runs' commands, configuration, and outcomes
+([docs-corpus v0.2.0 with the text-layer skip](https://github.com/standards-lab/docinfer/blob/main/docs/acceptance.md#docs-corpus-v020-with-the-text-layer-skip)).
