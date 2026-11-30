@@ -5,7 +5,8 @@ each one. It decides which samples the corpus keeps and names a candidate for ev
 sample covers. It has two parts:
 
 - [`coverage.json`](coverage.json): the data. It holds the scenario vocabulary, each sample's
-  library, trait, and feature placement, its disposition, and the gaps. `scripts/check.sh` reads it.
+  library, trait, and feature placement, its disposition, and the gaps. `scripts/check/corpus.sh`
+  reads it.
 - This page, which explains the data and how the check uses it.
 
 ## The vocabulary
@@ -390,8 +391,8 @@ The list is a JSON array, `[]` when it is empty, with one object per measurement
   in [`sourced.json`](sourced.json).
 
 An entry names its inputs by path and holds no other facts about them: the manifest and
-`coverage.json` hold those. `scripts/check.sh` reads `docs/measurements.json`, or the copy the
-`MEASUREMENTS` environment variable names, after the coverage data passes. It fails when:
+`coverage.json` hold those. `scripts/check/corpus.sh` reads `docs/measurements.json`, or the copy
+the `MEASUREMENTS` environment variable names, after the coverage data passes. It fails when:
 
 - the file is missing, isn't JSON, or isn't an array, or an entry isn't an object;
 - an entry lacks its id, or two entries share an id;
@@ -440,7 +441,7 @@ it may share a format and covers with another sample, and its covers may lie ins
 `docs/coverage.json` doesn't list it, so `dispose` gives it no disposition, and it changes no other
 sample's. Its file is a release asset like every sample's, and its truth files are committed.
 
-`scripts/check.sh` reads `docs/sourced.json`, or the copy the `SOURCED` environment variable
+`scripts/check/corpus.sh` reads `docs/sourced.json`, or the copy the `SOURCED` environment variable
 names, after the coverage data passes and before the measurement list. It fails when:
 
 - the file is missing, isn't JSON, or isn't an array, or an entry or a truth file isn't an object;
@@ -496,7 +497,7 @@ record, is its issuance PDF, the URL its license reading names.
 
 ### Checking the manifest
 
-`scripts/check.sh` checks the manifest before the data. It fails when:
+`scripts/check/corpus.sh` checks the manifest before the data. It fails when:
 
 - a listed file is missing, or its size or sha256 differs from its entry;
 - a file under a format directory isn't listed.
@@ -540,7 +541,7 @@ names its fix.
 
 ## The check
 
-`scripts/check.sh` validates `docs/coverage.json`, or the copy the `COVERAGE` environment
+`scripts/check/corpus.sh` validates `docs/coverage.json`, or the copy the `COVERAGE` environment
 variable names. It fails when:
 
 - the file is missing, or its `.samples` or `.gaps` isn't an array;

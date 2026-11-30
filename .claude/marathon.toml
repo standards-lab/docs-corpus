@@ -3,7 +3,8 @@
 
 [project]
 kind = "context"
-check = "scripts/check.sh"
+check = "mise run check"
+currency = "mise run currency"
 
 [remote]
 platform = "github"

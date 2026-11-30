@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Run the check's corpus step, the manifest and coverage-data checks"
+# Runs scripts/check/corpus.sh, one step of the check.
+set -euo pipefail
+exec scripts/check/corpus.sh "$@"
