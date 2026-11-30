@@ -35,6 +35,8 @@ enforces.
   [`docs/coverage.json`](docs/coverage.json) is the scenario vocabulary's.
 - `architecture/principles/agent-separation.md`: the agent area in `.agent/`, the agent profile in
   `mise.agent.toml`, and `MISE_ENV=agent` in the Claude settings' `env`.
+- `architecture/principles/rolling-currency.md`: `tools/coverage`'s requirements and the mise
+  pins are current, and a held pin sits in `HOLDS` with its reason.
 - `architecture/principles/comments.md`: the comments in every script, Go source, and
   configuration file.
 - `architecture/standards/go-elemental/principles/topology-and-naming.md`: `tools/coverage` is a
