@@ -5,7 +5,7 @@ activate_aggressive = true
 task.run_auto_install = false
 
 [tools]
-"github:standards-lab/claude-plugins" = { version = "0.24.1", version_prefix = "marathon/v" }
+"github:standards-lab/claude-plugins" = { version = "0.25.0", version_prefix = "marathon/v" }
 jq = "1.8.2"
 go = "1.27.4"
 golangci-lint = "2.15.0"
@@ -16,9 +16,22 @@ golangci-lint = "2.15.0"
 "conda:uchardet" = "0.0.8"
 "conda:libarchive" = "3.8.11"
 
+[env]
+GO_MODULES = "tools/coverage"
+HOLDS = '''
+'''
+
 [tasks.check]
 description = "Run scripts/check.sh: build, vet, format, fix, tidy, test, and lint the tools/coverage module, then check the manifest and the coverage data, and run lint-context and lint-references; writes nothing but Go's caches"
 run = "scripts/check.sh"
+
+[tasks.currency]
+description = "Report every mise tool, Go version, and requirement behind its latest, a held one with its reason; writes nothing"
+run = "scripts/currency.sh report"
+
+[tasks.upgrade]
+description = "Bump the mise tools, then the module's go directive (to the current Go minor, with no toolchain line) and direct requirements, with a tidy, to their latest, but a held one; rewrites mise.toml, go.mod, and go.sum"
+run = "scripts/currency.sh upgrade"
 
 [tasks.place-traits]
 description = "With --corpus, print the covers of every sample MANIFEST.json lists, placed from docproc's run over the corpus, with tools/coverage's place-traits; --facts adds the probes' findings"
