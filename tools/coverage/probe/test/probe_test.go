@@ -13,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/standards-lab/docs-corpus/tools/coverage/internal/docstest"
 	"github.com/standards-lab/docs-corpus/tools/coverage/probe"
 )
 
@@ -270,10 +271,10 @@ func TestCancellingTheContextStopsTheTool(t *testing.T) {
 }
 
 func TestMinimumsAreTheVersionsMisePins(t *testing.T) {
-	path := filepath.Join("..", "..", "..", "mise.toml")
+	path := filepath.Join(docstest.Root(t), "mise.toml")
 	data, err := os.ReadFile(path)
 	if err != nil {
-		t.Skipf("%s is absent, as it is outside the repository: %v", path, err)
+		t.Fatalf("%s: %v", path, err)
 	}
 	for key, minimum := range map[string]string{
 		`"conda:poppler"`:                  probe.PopplerMinimum,

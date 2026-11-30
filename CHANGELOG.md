@@ -14,13 +14,21 @@ over, are documented here. The format follows
 - [`docs/reference-rows.json`](docs/reference-rows.json), the rows of `~/docs`' manifest for the
   adopted and measured samples and the truth and doc files they link, which `mise run manifest`
   builds their entries from.
-- `scripts/check.sh` fails a manifest `url` that is empty, only whitespace, or contains "not
-  recorded".
+- The check fails a manifest `url` that is empty, only whitespace, or contains "not recorded".
+- The agent area in `.agent/`, and the agent profile in `mise.agent.toml`, read where
+  `MISE_ENV=agent` is set, which adds the agent tasks `check:go`, `check:corpus`, `check:lints`,
+  `test`, `vet`, and `lint`.
+- `mise run currency` reports every mise tool, the Go version, and every requirement of
+  `tools/coverage` behind its latest, and `mise run upgrade` bumps them, but a held one.
 
 ### Changed
 
-- `mise run manifest` reads nothing outside the repository, and `scripts/check.sh` compares
+- `mise run manifest` reads nothing outside the repository, and the check compares
   `MANIFEST.json` with its output on every run.
+- `mise run check` runs the check's step scripts, `scripts/check/go.sh`, `scripts/check/corpus.sh`,
+  and `scripts/check/lints.sh`, in place of `scripts/check.sh`.
+- Each `tools/coverage` package's unit tests sit in its `test/` directory, and the test of the
+  probe minimums finds `mise.toml` from the repository's root.
 - `pdf/born-digital/dodm-5200-01.pdf`'s `url` is its issuance PDF, the URL its license reading
   names.
 - `mise run place-traits --corpus` reads the baseline's v0.2.0 docproc run by default, and the
