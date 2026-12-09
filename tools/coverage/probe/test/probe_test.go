@@ -270,27 +270,109 @@ func TestCancellingTheContextStopsTheTool(t *testing.T) {
 	}
 }
 
-func TestMinimumsAreTheVersionsMisePins(t *testing.T) {
+var pinnedAdapters = []struct {
+	key, minimum, tool, line string
+	build                    func(context.Context) error
+}{
+	{`"conda:poppler"`, probe.PopplerMinimum, "pdfinfo", "pdfinfo version %s", newErr(probe.NewPDFInfo)},
+	{`"conda:poppler"`, probe.PopplerMinimum, "pdfimages", "pdfimages version %s", newErr(probe.NewPDFImages)},
+	{`"conda:poppler"`, probe.PopplerMinimum, "pdffonts", "pdffonts version %s", newErr(probe.NewPDFFonts)},
+	{`"conda:qpdf"`, probe.QPDFMinimum, "qpdf", "qpdf version %s", newErr(probe.NewQPDF)},
+	{`"conda:ffmpeg"`, probe.FFmpegMinimum, "ffprobe", "ffprobe version %s Copyright (c) 2007-2026 the FFmpeg developers", newErr(probe.NewFFprobe)},
+	{`"github:ImageMagick/ImageMagick"`, probe.ImageMagickMinimum, "magick", "Version: ImageMagick %s Q16-HDRI x86_64", newErr(probe.NewMagick)},
+	{`"conda:uchardet"`, probe.UchardetMinimum, "uchardet", "\nuchardet Command Line Tool\nVersion %s", newErr(probe.NewUchardet)},
+	{`"conda:libarchive"`, probe.LibarchiveMinimum, "bsdtar", "bsdtar %s - libarchive %[1]s", newErr(probe.NewBsdtar)},
+}
+
+func pinRefusals(t *testing.T, mise []byte) []error {
+	t.Helper()
+	var tools []string
+	for _, a := range pinnedAdapters {
+		tools = append(tools, a.tool)
+	}
+	link(t, tools...)
+	var errs []error
+	for _, a := range pinnedAdapters {
+		m := regexp.MustCompile(`(?m)^` + regexp.QuoteMeta(a.key) + ` = (?:\{ version = )?"([^"]+)"`).FindSubmatch(mise)
+		if m == nil {
+			errs = append(errs, fmt.Errorf("mise.toml pins no %s", a.key))
+			continue
+		}
+		t.Setenv("STANDIN_VERSION_"+a.tool, fmt.Sprintf(a.line, m[1]))
+		if err := a.build(context.Background()); err != nil {
+			errs = append(errs, fmt.Errorf("mise.toml pins %s at %s, which %s's adapter refuses against its minimum %s: %w", a.key, m[1], a.tool, a.minimum, err))
+		}
+	}
+	return errs
+}
+
+func misePins(pins map[string]string) []byte {
+	var b strings.Builder
+	seen := map[string]bool{}
+	for _, a := range pinnedAdapters {
+		if seen[a.key] {
+			continue
+		}
+		seen[a.key] = true
+		v, ok := pins[a.key]
+		if !ok {
+			v = a.minimum
+		}
+		if strings.HasPrefix(a.key, `"github:`) {
+			fmt.Fprintf(&b, "%s = { version = %q, platforms = {} }\n", a.key, v)
+		} else {
+			fmt.Fprintf(&b, "%s = %q\n", a.key, v)
+		}
+	}
+	return []byte(b.String())
+}
+
+func TestEveryMisePinMeetsItsAdaptersMinimum(t *testing.T) {
 	path := filepath.Join(docstest.Root(t), "mise.toml")
 	data, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatalf("%s: %v", path, err)
 	}
-	for key, minimum := range map[string]string{
-		`"conda:poppler"`:                  probe.PopplerMinimum,
-		`"conda:qpdf"`:                     probe.QPDFMinimum,
-		`"conda:ffmpeg"`:                   probe.FFmpegMinimum,
-		`"github:ImageMagick/ImageMagick"`: probe.ImageMagickMinimum,
-		`"conda:uchardet"`:                 probe.UchardetMinimum,
-		`"conda:libarchive"`:               probe.LibarchiveMinimum,
+	for _, err := range pinRefusals(t, data) {
+		t.Error(err)
+	}
+}
+
+func TestAPinBelowItsMinimumFailsAndOneAboveItPasses(t *testing.T) {
+	for _, c := range []struct {
+		key, pin, minimum string
+		refused           bool
+	}{
+		{`"conda:qpdf"`, probe.QPDFMinimum, probe.QPDFMinimum, false},
+		{`"conda:qpdf"`, "12.4.3", probe.QPDFMinimum, false},
+		{`"conda:qpdf"`, "13.0", probe.QPDFMinimum, false},
+		{`"conda:qpdf"`, "12.4.1", probe.QPDFMinimum, true},
+		{`"conda:poppler"`, "26.12.0", probe.PopplerMinimum, false},
+		{`"conda:poppler"`, "26.10.0", probe.PopplerMinimum, true},
+		{`"github:ImageMagick/ImageMagick"`, "7.1.2-37", probe.ImageMagickMinimum, false},
+		{`"github:ImageMagick/ImageMagick"`, "7.1.2-35", probe.ImageMagickMinimum, true},
 	} {
-		m := regexp.MustCompile(`(?m)^` + regexp.QuoteMeta(key) + ` = (?:\{ version = )?"([^"]+)"`).FindSubmatch(data)
-		if m == nil {
-			t.Errorf("%s pins no %s", path, key)
-			continue
-		}
-		if string(m[1]) != minimum {
-			t.Errorf("%s pins %s at %s, but its adapter's minimum is %s", path, key, m[1], minimum)
-		}
+		t.Run(c.key+" "+c.pin, func(t *testing.T) {
+			errs := pinRefusals(t, misePins(map[string]string{c.key: c.pin}))
+			if !c.refused {
+				for _, err := range errs {
+					t.Error(err)
+				}
+				return
+			}
+			if len(errs) == 0 {
+				t.Fatalf("a pin of %s at %s passed, below its minimum %s", c.key, c.pin, c.minimum)
+			}
+			for _, err := range errs {
+				if !errors.Is(err, probe.ErrTooOld) {
+					t.Errorf("refusal = %v, want ErrTooOld", err)
+				}
+				for _, want := range []string{c.key, c.pin, c.minimum} {
+					if !strings.Contains(err.Error(), want) {
+						t.Errorf("the refusal doesn't name %s: %v", want, err)
+					}
+				}
+			}
+		})
 	}
 }

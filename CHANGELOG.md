@@ -37,6 +37,9 @@ over, are documented here. The format follows
   v0.2.0.
 - The tests that read samples read the checkout's fetched files, and skip when they aren't
   fetched.
+- Each `tools/coverage/probe` minimum is a fixed floor, the oldest version its adapter is proven
+  against, in place of the version `mise.toml` pins, and the probe test holds each pin at or above
+  its adapter's minimum by running the adapter's version check against it.
 
 ### Removed
 

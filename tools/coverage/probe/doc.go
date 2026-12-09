@@ -3,7 +3,8 @@
 // outdated tool fails at startup: the refusal names the tool and the fix, mise install for a tool
 // mise.toml pins and LibreOffice on the host for soffice, and wraps ErrMissing, ErrTooOld, or
 // ErrNoVersion. A version is dotted numbers, a hyphen read as a dot, compared as numbers with a
-// missing part counting as zero, and the check is a minimum, the version mise.toml pins.
+// missing part counting as zero, and the check is a minimum: the oldest version the adapter is
+// proven against, which a newer version passes.
 //
 // An adapter runs its program as a process under the caller's context, so cancelling the context
 // stops it, within a bound of its own: 300 s for a conversion and 600 s for any other run. A run

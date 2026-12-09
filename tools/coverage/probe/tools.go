@@ -7,23 +7,23 @@ import (
 )
 
 // PopplerMinimum is the oldest poppler, for pdfinfo, pdfimages, and pdffonts, the adapters
-// accept: the version mise.toml pins.
+// accept: the oldest they are proven against.
 const PopplerMinimum = "26.11.0"
 
-// QPDFMinimum is the oldest qpdf the adapter accepts: the version mise.toml pins.
+// QPDFMinimum is the oldest qpdf the adapter accepts: the oldest it is proven against.
 const QPDFMinimum = "12.4.2"
 
-// FFmpegMinimum is the oldest ffprobe the adapter accepts: the version mise.toml pins.
+// FFmpegMinimum is the oldest ffprobe the adapter accepts: the oldest it is proven against.
 const FFmpegMinimum = "9.1.0"
 
-// ImageMagickMinimum is the oldest magick the adapter accepts: the version mise.toml pins, its
-// patch level after the hyphen.
+// ImageMagickMinimum is the oldest magick the adapter accepts: the oldest it is proven against,
+// its patch level after the hyphen.
 const ImageMagickMinimum = "7.1.2-36"
 
-// UchardetMinimum is the oldest uchardet the adapter accepts: the version mise.toml pins.
+// UchardetMinimum is the oldest uchardet the adapter accepts: the oldest it is proven against.
 const UchardetMinimum = "0.0.8"
 
-// LibarchiveMinimum is the oldest bsdtar the adapter accepts: the version mise.toml pins.
+// LibarchiveMinimum is the oldest bsdtar the adapter accepts: the oldest it is proven against.
 const LibarchiveMinimum = "3.8.11"
 
 // LibreOfficeMinimum is the oldest soffice the adapter accepts: 24.2, the oldest LibreOffice a
