@@ -1,5 +1,5 @@
 {
-  "note": "Written by the generator (MISE_ENV=fixtures mise run fixtures); edit layout.json or the .eml sources, never this file. Each output was built twice in the run, and byte_stable is whether the two builds were identical. Neither format is: PST Builder 1.3.0 writes a random store UID and a random search key per message (Guid.NewGuid), and MsgKit 3.0.6 random record keys and entry IDs and the time of conversion as the creation and modification times. So each output's sha256 records the committed file only; a rerun shows drift in an output's size, and the tests show drift in its content.",
+  "note": "Written by docproc's mail fixture generator (tools/mail/generator, run as mise -C generator run fixtures in docproc's tools/mail); edit layout.json or the .eml sources in docproc, never this file. Each output was built twice in the run, and byte_stable is whether the two builds were identical. Neither format is: PST Builder 1.3.0 writes a random store UID and a random search key per message (Guid.NewGuid), and MsgKit 3.0.6 random record keys and entry IDs and the time of conversion as the creation and modification times. So each output's sha256 records the committed file only; a rerun shows drift in an output's size, and the tests show drift in its content.",
   "tools": {
     "dotnet-sdk": "10.0.402",
     "dotnet-runtime": "10.0.13",
