@@ -5,14 +5,14 @@ activate_aggressive = true
 task.run_auto_install = false
 
 [tools]
-"github:standards-lab/claude-plugins" = { version = "0.25.0", version_prefix = "marathon/v" }
+"github:standards-lab/claude-plugins" = { version = "0.26.0", version_prefix = "marathon/v" }
 jq = "1.8.2"
-go = "1.27.4"
-golangci-lint = "2.15.0"
-"conda:poppler" = "26.11.0"
-"conda:qpdf" = "12.4.2"
+go = "1.27.5"
+golangci-lint = "2.16.0"
+"conda:poppler" = "26.12.0"
+"conda:qpdf" = "12.4.3"
 "conda:ffmpeg" = "9.1.0"
-"github:ImageMagick/ImageMagick" = { version = "7.1.2-36", platforms = { linux-x64 = { asset_pattern = "ImageMagick-*-portable-Q16-HDRI-linux-x64.tar.xz" }, linux-arm64 = { asset_pattern = "ImageMagick-*-portable-Q16-HDRI-linux-arm64.tar.xz" } } }
+"github:ImageMagick/ImageMagick" = { version = "7.1.2-37", platforms = { linux-x64 = { asset_pattern = "ImageMagick-*-portable-Q16-HDRI-linux-x64.tar.xz" }, linux-arm64 = { asset_pattern = "ImageMagick-*-portable-Q16-HDRI-linux-arm64.tar.xz" } } }
 "conda:uchardet" = "0.0.8"
 "conda:libarchive" = "3.8.11"
 
