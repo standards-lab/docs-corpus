@@ -42,6 +42,9 @@ over, are documented here. The format follows
   its adapter's minimum by running the adapter's version check against it.
 - `mise.toml` pins marathon 0.26.0, Go 1.27.5, golangci-lint 2.16.0, poppler 26.12.0, qpdf
   12.4.3, and ImageMagick 7.1.2-37, and `tools/coverage` requires `golang.org/x/text` v0.45.0.
+- The note in `email/generated/manifest.json` names docproc's mail fixture generator and its
+  command, `mise -C generator run fixtures` in docproc's `tools/mail`, in place of the `fixtures`
+  profile.
 
 ### Removed
 
